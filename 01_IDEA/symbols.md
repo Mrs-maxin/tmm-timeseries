@@ -42,8 +42,8 @@
 | $\kappa,k,\pi_k,\mu_k,\Sigma_k,\nu_k$ | 混合分量随机编号、分量索引、权重、位置、散布和分量独立自由度。 | $\mu_k$ 为 $r$ 维，p.u. 量纲。$\Sigma_k$ 为 $r\times r$，$\mathrm{p.u.}^2$ 量纲。其余无量纲。 |
 | $\pi_k^{\mathrm G},\mu_k^{\mathrm G},\Sigma_k^{\mathrm G}$ | 同样本高斯混合模型的权重、位置和协方差矩阵。 | 与对应 Student-t 参数的维数及单位相同。 |
 | $s,\alpha_k,m_{1,k},m_{2,k},\zeta,s(\zeta),g_k(\zeta)$ | 给定分量后全过程共用的逆伽马随机尺度、形状及指数分子参数、尺度一阶与二阶矩、单位区间有理变换变量、对应尺度映射及变换密度。 | 无量纲，$\zeta\in(0,1)$。 |
-| $\Gamma,\psi,\mathcal N_r,t_r,\operatorname{InvGamma},\operatorname{Gamma}$ | 伽马函数、对数伽马函数导数、$r$ 维正态和 Student-t 分布、逆伽马分布与伽马分布。 | 分布参数遵循文中约定。 |
-| $m_{X,k},m_X$ | 第 $k$ 个分量的全过程电压位置向量，以及 $\nu_k>1$ 时整个混合模型的全过程电压均值。 | $D_W$ 维，p.u.。$\nu_k>1$ 时 $m_{X,k}$ 同时为分量均值。 |
+| $\Gamma,\gamma,\psi,\mathcal N_r,t_r,\operatorname{InvGamma},\operatorname{Gamma}$ | 伽马函数、下不完全伽马函数、对数伽马函数导数、$r$ 维正态和 Student-t 分布、逆伽马分布与伽马分布。 | 分布参数遵循文中约定。 |
+| $m_{X,k},m_X$ | 第 $k$ 个分量的全过程电压位置向量，以及全部正权重分量满足 $\nu_k>1$ 时整个混合模型的全过程电压均值。 | $D_W$ 维，p.u.。$\nu_k>1$ 时 $m_{X,k}$ 同时为分量均值。 |
 | $n_{\mathrm{tr}},z_j,t_k(z_j),d_{jk},\gamma_{jk},n_k$ | 训练轨迹数、样本子空间坐标、分量密度、样本平方马氏距离、分量后验权重及分量有效样本量。 | 子空间坐标为 $r$ 维 p.u.，密度按子空间坐标计量，其他无量纲。 |
 | $w_{jk}^{(s)},\ell_{jk}^{(s)}$ | 样本逆尺度及其对数的条件期望。 | 无量纲。 |
 | $S_k,O_k,\lambda_{kj},\lambda_{\min},\Theta_k,\widetilde\Theta_k$ | 未施加下界的散布更新、其正交特征向量矩阵、对应特征值、特征值下界、逆散布及其特征坐标矩阵。 | $S_k,O_k,\Theta_k,\widetilde\Theta_k$ 为 $r\times r$。特征值和 $S_k$ 为 $\mathrm{p.u.}^2$，$\Theta_k,\widetilde\Theta_k$ 为 $\mathrm{p.u.}^{-2}$。 |
@@ -58,7 +58,7 @@
 | $q_{t,k},\tau_{t,k},d_{t,k},m_{t,k},m_t,C_{ab,k}$ | 分量位置处的潮流输出、散布迹项、位置与二次矩阵的乘积、分量潮流均值、混合潮流均值及分量滞后协方差。 | $q_{t,k},\tau_{t,k},m_{t,k},m_t$ 采用输出单位。$d_{t,k}$ 为 $2n$ 维，单位为输出单位除以 p.u.。协方差单位为两输出单位之积。 |
 | $L_k,\xi,\tilde\xi,I_r,D_k,Q_k,\Lambda_k,\vartheta_{km},\tilde f_k,q_{0,k}$ | 分量正定散布因子、标准正态向量及其正交旋转向量、$r$ 维单位矩阵、与尺度无关的对称二次矩阵及其正交特征向量矩阵、特征值对角阵与特征值、特征方向一次项向量及分量位置处常数。 | $L_k,I_r,D_k,Q_k,\Lambda_k$ 为 $r\times r$，$\xi,\tilde\xi,\tilde f_k$ 为 $r$ 维。$L_k$ 为 p.u.，$D_k,\vartheta_{km},\tilde f_k,q_{0,k}$ 采用输出单位。 |
 | $\varsigma_1,\varsigma_2,u,v,\rho,\theta,\phi_{q\mid k,s},\Phi_{k,s},q_1,q_2$ | 双输出无量纲化正特征尺度、一维及二维特征函数的直角与极坐标频率参数、两种条件特征函数及联合反演的两个实二次仿射量。 | $\varsigma_1,\varsigma_2$ 取对应输出单位；联合反演中 $q_1,q_2,u,v,\rho,\theta$ 均无量纲，一维反演中 $u$ 为输出单位倒数。 |
-| $f_{s\mid k},f_k,\varepsilon_{\mathrm{abs}}^{(s)},\varepsilon_{\mathrm{rel}}^{(s)},p_{\min}$ | 条件尺度密度、待求积条件概率、外层自适应求积绝对与相对容差及极小概率可报告下限。 | 无量纲。 |
+| $f_{s\mid k},f_k,\delta_s,\varepsilon_{\mathrm{tail}},\varepsilon_{\mathrm{abs}}^{(s)},\varepsilon_{\mathrm{rel}}^{(s)},\hat I_k,p_{\min}$ | 条件尺度密度、待求积条件概率、左端点截断阈值、不完全伽马尾界预算、外层自适应求积绝对与相对容差、积分估计值及极小概率可报告下限。 | 无量纲。 |
 | $\widetilde D_{k,2},W_u,\eta_u$ | 第一输出特征坐标系下的第二输出二次矩阵、复对角权重矩阵及复均值向量，用于二维反演坐标轴可去极限。 | $\widetilde D_{k,2},W_u\in\mathbb C^{r\times r}$，$\eta_u\in\mathbb C^r$，无量纲。 |
 | $\epsilon,\boldsymbol\epsilon,J_{\boldsymbol\epsilon},F_q,F_q(y^-)$ | 单频率及双频率阻尼参数、指数阻尼因子、累积分布函数与其左极限。 | 各阻尼参数与对应输出同单位，指数及分布函数无量纲。 |
 | $L,l,\eta,\beta,[\,\cdot\,]_+,\overline F_L$ | 非负损失、损失阈值、变分阈值、置信水平、正部函数及损失尾概率。 | $L,l,\eta$ 采用损失单位，其余无量纲。 |
