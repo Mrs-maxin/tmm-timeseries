@@ -28,22 +28,23 @@
 | $\varrho,\mathcal V_\varrho,\mathcal L_\varrho^\pm,\mathcal Q$ | 稳压与无功限幅方程组合、稳压母线集、无功限幅母线集及原有 PQ 母线集。 | 状态标记或集合。 |
 | $F_{\varrho,t},u_{\varrho,t},\bar x,\bar u,\widetilde x_t$ | 节点潮流方程左侧、方程右侧、代表运行点电压与设定量及局部映射电压。 | 各为 $d$ 维。方程行分别采用有功、无功或电压幅值平方单位。 |
 | $K_\varrho,H_{\varrho,j},\mathcal H_\varrho,\chi$ | 局部映射的雅可比矩阵、各方程的 Hessian 矩阵、按行构成的二阶双线性项及二阶电压增量。 | $K_\varrho,H_{\varrho,j}$ 为 $d\times d$，$\mathcal H_\varrho,\chi$ 为 $d$ 维。导数单位由方程行与电压单位确定。 |
-| $\varepsilon_P,\varepsilon_Q,\varepsilon_U,\varepsilon_{\mathrm{sw}}$ | 有功、无功、电压幅值平方残差容差及稳压状态的无功限值余量容差。 | $\varepsilon_P,\varepsilon_Q,\varepsilon_{\mathrm{sw}}$ 为相应 p.u.，$\varepsilon_U$ 为 $\mathrm{p.u.}^2$。 |
-| $n_{\mathrm{all}},n_{\mathrm{fail}},n_{\mathrm{event}}$ | 全部尝试轨迹数、事件结果未知的轨迹数及已观察到事件的轨迹数。 | 条或次。 |
+| $\varepsilon_P,\varepsilon_Q,\varepsilon_U,\varepsilon_{\mathrm{sw}},\delta_{\varrho,t},\underline\sigma_K$ | 有功、无功、电压幅值平方归一化残差容差、稳压无功余量容差、设定增量信赖域半径及雅可比最小奇异值下界。 | $\varepsilon_P,\varepsilon_Q,\varepsilon_{\mathrm{sw}}$ 为 p.u.，$\varepsilon_U$ 为 $\mathrm{p.u.}^2$，$\delta_{\varrho,t},\underline\sigma_K$ 按标幺设定与电压量纲确定。 |
+| $n_{\mathrm{all}},\mathcal S_{\mathrm{proc}},n_{\mathrm{proc}},\mathcal S_E,n_E,n_{\mathrm{fail}},n_{\mathrm{event}}$ | 全部尝试轨迹数、全过程有效轨迹集及轨迹数、特定事件有效轨迹集及轨迹数、事件结果未知的轨迹数与已观察到事件的轨迹数。 | 集合或条、次。 |
 
 ## 多时段子空间与混合分布
 
 | 符号 | 定义 | 单位或维数 |
 | --- | --- | --- |
-| $\Delta t,W,D_W,r,\mathcal W$ | 调度时间步长、完整天气过程包含的时段数、全过程电压向量维数、子空间维数及累计越限评估窗口时段集。 | $\Delta t$ 为 h，$\mathcal W\subseteq\{1,\ldots,W\}$，其余为整数。$D_W=Wd$。 |
-| $X,\bar X,\widehat X$ | 全过程非平衡电压向量、训练轨迹均值及子空间重构向量。 | $D_W$ 维，p.u.。 |
-| $U_r,B_t,g_t,T_t,z$ | 列正交子空间基底矩阵、时段选择矩阵、完整电压固定部分、时段重构矩阵及全过程子空间坐标向量。 | 分别为 $D_W\times r$、$d\times D_W$、$2n$ 维、$2n\times r$、$r$ 维。$g_t,z$ 为 p.u.。 |
+| $\Delta t,W,D_W,r,\mathcal W$ | 调度时间步长、完整评估周期包含的时段数、全过程非平衡电压向量维数、子空间维数及累计越限评估窗口时段集。 | $\Delta t$ 为 h，$\mathcal W\subseteq\{1,\ldots,W\}$，其余为整数。$D_W=Wd$。 |
+| $X,\bar X,\tilde x,\widehat X$ | 全过程非平衡电压向量、训练轨迹均值、中心化电压向量及子空间重构向量。 | $D_W$ 维，p.u.。 |
+| $U_r,\Pi,A_{\tilde x},b_{\tilde x},c_{\tilde x}$ | 列正交子空间基底矩阵、正交投影矩阵及目标输出关于中心化电压 $\tilde x$ 的二次矩阵、一次项向量和常数。 | $U_r\in\mathbb R^{D_W\times r}$，$\Pi,A_{\tilde x}\in\mathbb R^{D_W\times D_W}$，$b_{\tilde x}\in\mathbb R^{D_W}$。 |
+| $B_t,g_t,T_t,z,\varpi_{\mathrm{reg},i,t}$ | 时段选择矩阵、完整电压固定部分、时段重构矩阵、全过程子空间坐标向量及 PV 母线维持稳压的概率权重。 | 分别为 $d\times D_W$、$2n$ 维、$2n\times r$、$r$ 维及无量纲概率。$g_t,z$ 为 p.u.。 |
 | $\kappa,k,\pi_k,\mu_k,\Sigma_k,\nu_k$ | 混合分量随机编号、分量索引、权重、位置、散布和分量独立自由度。 | $\mu_k$ 为 $r$ 维，p.u. 量纲。$\Sigma_k$ 为 $r\times r$，$\mathrm{p.u.}^2$ 量纲。其余无量纲。 |
 | $\pi_k^{\mathrm G},\mu_k^{\mathrm G},\Sigma_k^{\mathrm G}$ | 同样本高斯混合模型的权重、位置和协方差矩阵。 | 与对应 Student-t 参数的维数及单位相同。 |
-| $s,\alpha_k,m_{1,k},m_{2,k},\omega$ | 全过程共享逆伽马随机尺度、形状及指数分子参数、尺度一阶矩、尺度二阶矩及求积变换 $\omega=\alpha_k/s$。 | 无量纲。 |
+| $s,\alpha_k,m_{1,k},m_{2,k},\zeta,s(\zeta),g_k(\zeta)$ | 给定分量后全过程共用的逆伽马随机尺度、形状及指数分子参数、尺度一阶与二阶矩、单位区间有理变换变量、对应尺度映射及变换密度。 | 无量纲，$\zeta\in(0,1)$。 |
 | $\Gamma,\psi,\mathcal N_r,t_r,\operatorname{InvGamma},\operatorname{Gamma}$ | 伽马函数、对数伽马函数导数、$r$ 维正态和 Student-t 分布、逆伽马分布与伽马分布。 | 分布参数遵循文中约定。 |
-| $m_{X,k},m_X$ | 第 $k$ 个分量及整个混合模型的全过程电压均值。 | $D_W$ 维，p.u.。 |
-| $n_{\mathrm{tr}},z_j,t_k(z_j),d_{jk},\gamma_{jk},n_k$ | 训练轨迹数、样本子空间坐标、分量密度、样本平方马氏距离、分量后验权重及后验权重和。 | 子空间坐标为 $r$ 维 p.u.，密度按子空间坐标计量，其他无量纲。 |
+| $m_{X,k},m_X$ | 第 $k$ 个分量的全过程电压位置向量，以及 $\nu_k>1$ 时整个混合模型的全过程电压均值。 | $D_W$ 维，p.u.。$\nu_k>1$ 时 $m_{X,k}$ 同时为分量均值。 |
+| $n_{\mathrm{tr}},z_j,t_k(z_j),d_{jk},\gamma_{jk},n_k$ | 训练轨迹数、样本子空间坐标、分量密度、样本平方马氏距离、分量后验权重及分量有效样本量。 | 子空间坐标为 $r$ 维 p.u.，密度按子空间坐标计量，其他无量纲。 |
 | $w_{jk}^{(s)},\ell_{jk}^{(s)}$ | 样本逆尺度及其对数的条件期望。 | 无量纲。 |
 | $S_k,O_k,\lambda_{kj},\lambda_{\min},\Theta_k,\widetilde\Theta_k$ | 未施加下界的散布更新、其正交特征向量矩阵、对应特征值、特征值下界、逆散布及其特征坐标矩阵。 | $S_k,O_k,\Theta_k,\widetilde\Theta_k$ 为 $r\times r$。特征值和 $S_k$ 为 $\mathrm{p.u.}^2$，$\Theta_k,\widetilde\Theta_k$ 为 $\mathrm{p.u.}^{-2}$。 |
 | $\nu_{\mathrm{lo}},\nu_{\mathrm{hi}},\mathrm{new}$ | 自由度搜索区间下上界及参数更新标记。 | 无量纲。 |
@@ -56,8 +57,9 @@
 | $\Sigma_{ab,k},\bar v_{t,k},w_t$ | 跨时段完整电压散布块、分量位置及条件中心电压扰动。 | 散布块为 $2n\times2n$，$\mathrm{p.u.}^2$。后两者为 $2n$ 维 p.u.。 |
 | $q_{t,k},\tau_{t,k},d_{t,k},m_{t,k},m_t,C_{ab,k}$ | 分量位置处的潮流输出、散布迹项、位置与二次矩阵的乘积、分量潮流均值、混合潮流均值及分量滞后协方差。 | $q_{t,k},\tau_{t,k},m_{t,k},m_t$ 采用输出单位。$d_{t,k}$ 为 $2n$ 维，单位为输出单位除以 p.u.。协方差单位为两输出单位之积。 |
 | $L_k,\xi,\tilde\xi,I_r,D_k,Q_k,\Lambda_k,\vartheta_{km},\tilde f_k,q_{0,k}$ | 分量正定散布因子、标准正态向量及其正交旋转向量、$r$ 维单位矩阵、与尺度无关的对称二次矩阵及其正交特征向量矩阵、特征值对角阵与特征值、特征方向一次项向量及分量位置处常数。 | $L_k,I_r,D_k,Q_k,\Lambda_k$ 为 $r\times r$，$\xi,\tilde\xi,\tilde f_k$ 为 $r$ 维。$L_k$ 为 p.u.，$D_k,\vartheta_{km},\tilde f_k,q_{0,k}$ 采用输出单位。 |
-| $u,v,\rho,\theta,\phi_{q\mid k,s},\Phi_{k,s},q_1,q_2$ | 一维及二维特征函数的直角与极坐标频率参数，两种条件特征函数与联合反演的两个实二次仿射量。 | 频率为对应输出单位的倒数，角度与特征函数无量纲。 |
-| $f_{s\mid k},f_k,\omega_{kj},w_{kj},J_{\mathrm{GL}}$ | 条件尺度密度、待求积的条件概率、广义 Gauss-Laguerre 节点、权重及求积阶数。 | 节点与权重按无量纲尺度定义，阶数为整数。 |
+| $\varsigma_1,\varsigma_2,u,v,\rho,\theta,\phi_{q\mid k,s},\Phi_{k,s},q_1,q_2$ | 双输出无量纲化正特征尺度、一维及二维特征函数的直角与极坐标频率参数、两种条件特征函数及联合反演的两个实二次仿射量。 | $\varsigma_1,\varsigma_2$ 取对应输出单位；联合反演中 $q_1,q_2,u,v,\rho,\theta$ 均无量纲，一维反演中 $u$ 为输出单位倒数。 |
+| $f_{s\mid k},f_k,\varepsilon_{\mathrm{abs}}^{(s)},\varepsilon_{\mathrm{rel}}^{(s)},p_{\min}$ | 条件尺度密度、待求积条件概率、外层自适应求积绝对与相对容差及极小概率可报告下限。 | 无量纲。 |
+| $\widetilde D_{k,2},W_u,\eta_u$ | 第一输出特征坐标系下的第二输出二次矩阵、复对角权重矩阵及复均值向量，用于二维反演坐标轴可去极限。 | $\widetilde D_{k,2},W_u\in\mathbb C^{r\times r}$，$\eta_u\in\mathbb C^r$，无量纲。 |
 | $\epsilon,\boldsymbol\epsilon,J_{\boldsymbol\epsilon},F_q,F_q(y^-)$ | 单频率及双频率阻尼参数、指数阻尼因子、累积分布函数与其左极限。 | 各阻尼参数与对应输出同单位，指数及分布函数无量纲。 |
 | $L,l,\eta,\beta,[\,\cdot\,]_+,\overline F_L$ | 非负损失、损失阈值、变分阈值、置信水平、正部函数及损失尾概率。 | $L,l,\eta$ 采用损失单位，其余无量纲。 |
 | $\mathbb E L,\operatorname{CVaR}_\beta(L)$ | 期望越限量与置信水平 $\beta$ 下的条件风险价值。 | 与损失相同。 |
@@ -77,8 +79,9 @@
 | $\Delta,\tau,\mathcal G,g$ | 相邻时段差分、预先指定的受检时段、约束涉及的机组集合及机组编号。 | $\Delta Y=Y_b-Y_a$ 与 $Y$ 同单位，其余为索引或集合。 |
 | $R_{\mathcal I},R_{\mathcal I}^\pm,R_0,R_i,\widehat R_i,R_i^{\mathrm{in}}$ | 断面实际爬坡与允许爬坡量、平衡母线未计划爬坡、节点未计划净负荷爬坡及其电压重构值和输入计算值。 | MW。 |
 | $G_{g,t},\underline G_{g,t},\overline G_{g,t},d_{g,t},\rho_g^\pm$ | 机组有功出力、实际出力上下限、相对日前计划的出力偏离及上下调爬坡速率限值。 | 出力与偏离为 MW，速率限值为 MW/h。 |
-| $B_0^\pm,U_0^\pm,Z_0^\pm$ | 扣除计划后的平衡机组速率端点、计及实际首时段出力的剩余区间端点及各向超限量。缺额为 $[Z_0^\pm]_+$。 | MW。 |
-| $\delta_t,\mathcal F_i,B_i^\pm,B_{i,\mathrm{loc}}^\pm,B_{i,\mathrm{out}}^\pm,b_i^\pm$ | 两时段单节点净负荷增量、交流约束可行集、投影的全局端点、可行局部端点、松弛外界及联合事件采用的节点阈值。 | 有功增量和端点为 MW。 |
-| $E_i,E_q,E_{ij}^{\mathrm{in}},E_{qj}^{\mathrm{AC}},p_i,p_i^{\mathrm{ref}},p_i^{\mathrm{num}},p_{i,q},p_{i,q}^{\mathrm{ref}},p_{i,q}^{\mathrm{num}}$ | 节点爬坡事件、配对越限事件、两事件在参照轨迹上的指示对象、节点事件概率与联合事件概率，以及各自的配对参照和数值反演值。 | 概率无量纲。 |
-| $n_{\mathrm{ev}},\widehat v_{t,j},v_{t,j}^{\mathrm{AC}},e_{ij},e_{P_i,t,j},e_{i,q}^p,e_{i,q}^{\mathrm{cond}}$ | 有效检验轨迹数、重构多时段电压、完整交流潮流电压、节点爬坡重构误差、节点净有功注入误差、联合概率误差及条件概率误差。 | 轨迹数为条，电压及注入误差按相应 p.u.，爬坡误差为 MW，概率误差无量纲。 |
-| $\mathrm{RMSE}_{v_t},\mathrm{RMSE}_{R_i}$ | 完整电压重构与节点未计划爬坡重构的均方根误差。 | 分别为 p.u. 和 MW。 |
+| $B_0^\pm,U_0^\pm,Z_0^\pm,F_{R_0,G_{0,b}}$ | 扣除计划后的平衡机组速率端点、计及实际首时段出力的剩余区间端点、各向超限量及 $(R_0,G_{0,b})$ 联合分布函数。缺额为 $[Z_0^\pm]_+$。 | 端点和超限量为 MW，分布函数无量纲。 |
+| $g_{0,a}^{\mathrm{obs}},\beta_{0,a},\gamma_{0,a},\mu_{g,k},\sigma_{g,k},\delta_{g,k},V_\perp,\pi_{k\mid g},\mu_{k\mid g},\widetilde\Sigma_{k\mid g}$ | 首时段观测平衡出力、一次仿射系数与常数、分量边缘位置与尺度、平方马氏距离、正交补空间基及条件混合参数。 | $g_{0,a}^{\mathrm{obs}},\gamma_{0,a},\mu_{g,k},\sigma_{g,k}$ 为 MW，$V_\perp\in\mathbb R^{r\times(r-1)}$，$\widetilde\Sigma_{k\mid g}\in\mathbb R^{(r-1)\times(r-1)}$。 |
+| $\delta_t,\delta_a^{\mathrm{obs}},\mathcal F_i,B_i^\pm,B_{i,\mathrm{loc}}^\pm,B_{i,\mathrm{out}}^\pm,b_i^\pm$ | 两时段单节点净负荷增量、已知首时段偏差、交流约束可行集、投影的全局端点、可行局部端点、松弛外界及联合事件采用的节点阈值。 | 有功增量和端点为 MW。 |
+| $E_i,E_q,E_{ij}^{\mathrm{in}},E_{qj}^{\mathrm{AC}},p_i,p_i^{\mathrm{ref}},p_i^{\mathrm{num}},p_{i,q},p_{i,R},p_{i,G},p_{i,q}^{\mathrm{ref}},p_{i,q}^{\mathrm{num}}$ | 节点爬坡事件、配对越限事件、参照轨迹指示对象、节点事件与联合事件概率、与平衡速率及末端出力的分项联合概率、配对参照和数值反演值。 | 概率无量纲。 |
+| $n_{\mathrm{ev}},\widehat x_{t,j},x_{t,j}^{\mathrm{AC}},e_{ij},e_{P_i,t,j},e_{i,q}^p,e_{i,q}^{\mathrm{cond}}$ | 全过程有效检验轨迹数、重构非平衡电压、完整交流潮流非平衡电压、节点爬坡重构误差、节点净有功注入误差、联合概率误差及条件概率误差。 | 轨迹数为条，非平衡电压为 $d$ 维 p.u.，爬坡误差为 MW，概率误差无量纲。 |
+| $\mathrm{RMSE}_{x_t},\mathrm{RMSE}_{R_i}$ | 非平衡母线电压重构与节点未计划爬坡重构的均方根误差。 | 分别为 p.u. 和 MW。 |

@@ -4,10 +4,10 @@ lastConfirmedAt: ""
 
 targetVenue: "IEEE Transactions on Power Systems"
 workingLanguage: "zh-CN"
-researchPurpose: "在给定日前计划基准与单平衡母线稳态交流潮流规则下，由保留跨时段统计依赖的源荷配对轨迹构建覆盖完整天气过程的输电网节点电压多元 Student-t 混合模型，每个混合分量在全过程共享一个随机尺度。解析计算相邻时段连续越限、窗口累计越限时长以及输电断面爬坡越限与节点爬坡不足及同期越限风险。"
+researchPurpose: "在给定日前计划基准与单平衡母线稳态交流潮流规则下，由保留跨时段统计依赖的源荷配对轨迹构建覆盖完整天气过程的输电网节点电压子空间多元 Student-t 混合模型，给定混合分量后每条过程轨迹的全部时段共用一个随机尺度。解析计算相邻时段连续越限、评估窗口累计越限时长以及输电断面爬坡越限与节点爬坡不足及同期越限风险。"
 researchPurposeStatus: confirmed
 researchPurposeBaselineVersion: "2026-11-30"
-researchPurposeChangeReason: "完成 N05 两节点和 IEEE 14 节点先导验证后，作者确认按完整天气过程估计联合电压分布。正式方法采用每个混合分量在全过程共享一个随机尺度的多元 Student-t 混合模型。"
+researchPurposeChangeReason: "完成 N05 两节点和 IEEE 14 节点先导验证后，作者确认按完整天气过程估计联合电压分布。正式方法采用给定混合分量后每条过程轨迹的全部时段共用一个随机尺度的子空间多元 Student-t 混合模型。"
 minimumResearchObject: "含单平衡母线、PV 母线与 PQ 母线的环网输电系统及完整天气过程的配对源荷序列"
 paperSpine: "Fit a multivariate Student-t mixture to transmission bus voltages across each complete weather event, with one scale shared across the event within each mixture component. Use the joint voltage distribution to evaluate consecutive limit violations, cumulative violation duration, interface ramp violations, and nodal ramping shortage risks."
 
