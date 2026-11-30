@@ -13,6 +13,8 @@ tests/**
 !tests/
 !tests/README.md
 !tests/*.m
+!tests/**/*.md
+!tests/**/
 tmp/
 *.asv
 *.fig

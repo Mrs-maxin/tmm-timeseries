@@ -26,3 +26,43 @@ tree:
         status: open
         verifies: [C2, C3]
         evidence: [E02, E03]
+  - id: N04
+    type: experiment
+    title: "比较完整天气过程的单尺度与分块多尺度电压混合模型"
+    provenance: user
+    status: completed
+    date: "2026-11-30"
+    description: "在两节点系统上计算两种合成天气过程下的低电压及受端有功爬坡，比较四类电压分布。"
+    entry: tests/run_block_tmm_weather.m
+    report: tests/block_tmm_weather/block_tmm_weather_report.md
+    run_manifests:
+      - tests/block_tmm_weather/weather_stage_specific_run.json
+      - tests/block_tmm_weather/weather_shared_shock_run.json
+    settings:
+      periods: 12
+      step_hours: 1
+      scale_phase_hours: [[1, 4], [5, 8], [9, 12]]
+      short_window_hours: 3
+      mixture_components: 2
+      train_trajectories: 3600
+      reference_trajectories: 350000
+      train_seed: 81931
+      reference_seed: 51973
+      voltage_limit_pu: 0.95
+      upward_ramp_limit_mw: 15
+      ramp_tail_quantile: 0.99
+    results:
+      stage_specific:
+        standard_tmm_dof: 15.4376
+        block_tmm_dof: [46.2935, 9.0697, 4.9850]
+        within_joint_mae_pp_standard_and_block: [0.7106, 0.3906]
+        between_joint_mae_pp_standard_and_block: [0.4768, 1.0099]
+        ramp_q99_mae_mw_standard_and_block: [0.3977, 0.2390]
+      shared_shock:
+        ramp_q99_mae_mw_standard_and_block: [0.2480, 0.4019]
+        between_ramp_q99_mae_mw_standard_and_block: [0.4086, 1.5165]
+      high_order_block_tmm_seconds: [0.8519, 0.9024]
+      reference_total_seconds: [0.2315, 0.1975]
+      joint_cf_disk_max_absolute_difference: 4.05e-12
+    outcome: "独立阶段尺度降低阶段内连续低电压及整体爬坡尾部误差，跨阶段误差和全精度耗时仍需比较。共同冲击工况下，全程单尺度的爬坡分位误差较小。"
+    follow_up: "用相同事件和积分容差核对共同尺度耦合模型及输电网算例。"

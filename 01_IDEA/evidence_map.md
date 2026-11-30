@@ -2,10 +2,10 @@
 
 | 证据编号 | 结论 | 当前依据 | 状态 |
 | --- | --- | --- | --- |
-| E01 | C1 | [合成源荷输入](../data/case2bus/source_load.csv)、[算例入口](../TMMTimeseries_case2bus.m)及[交流方程与概率推导](derivation.md)。执行后生成 `result/case2bus/run_manifest.json`、`period_voltages.csv` 和 `paired_voltages.csv`。 | 已核对两节点公式、数据和调用关系；二次仿射反演对照与 MATLAB 运行待验证。 |
-| E02 | C2 | [研究目的](story.md)分阶段验证第 2 项与待扩充的输电网局部电压映射及短时间窗正定 Student-t 混合推导。 | 理论起草准备就绪，代码尚未实现，尚未验证。 |
-| E03 | C3 | [研究目的](story.md)分阶段验证第 3 项与待扩充的一维、二维实二次仿射反演及窗口累计越限时长推导。 | 理论起草准备就绪，代码尚未实现，尚未验证。 |
-| E04 | C4 | [研究目的](story.md)第 3 条范围边界与待扩充的输电断面爬坡越限、单节点筛查区间及多节点同期越限诊断推导。 | 事件定义与核验口径已确定，代码尚未实现，尚未验证。 |
+| E01 | C1 | [两节点圆盘条件积分与反演等价证明](derivation.md#首时段条件分布及两种反演的等价证明)、[合成源荷输入](../data/case2bus/source_load.csv)及[算例入口](../TMMTimeseries_case2bus.m)。算例入口生成 `result/case2bus/run_manifest.json`、`period_voltages.csv` 和 `paired_voltages.csv`。 | 给定同一四维电压分布的反演等价性已由理论推导支持。MATLAB 数值核对待完成。 |
+| E02 | C2 | [二阶局部电压映射与短时间窗混合建模推导](derivation.md)。 | 已形成理论初稿。限幅状态与独立输电轨迹的尾部精度尚未验证。 |
+| E03 | C3 | [实二次仿射反演与窗口累计越限时长推导](derivation.md)。 | 已推导给定分布的矩恒等式。反演数值误差及配对完整潮流对比尚未验证。 |
+| E04 | C4 | [断面爬坡、平衡机组缺额、单节点筛查及同期越限推导](derivation.md)。 | 已建立事件及参照公式。可行端点、爬坡重构与联合概率尚待输电网算例检验。 |
 
 ## 前期项目记录
 
