@@ -2,6 +2,7 @@
 
 | claimId | evidenceId | 可核查陈述 | primaryInnovationAxis | technicalObjectType | noveltyMode | lifecycleStage | manuscriptUse | evidenceState | evidenceBoundary |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1 | E01 | 固定平衡节点的两节点交流方程可逐时求得高电压解；同一轨迹的两个电压通过轨迹编号配对，并按两个时段的电压下限判定事件。 | technical-object | model-formulation | one-to-hundred | zero-to-one-first-run | conditional | implementation-supported | 两条合成风光荷轨迹，已核对公式与输入，MATLAB 运行待验证。 |
-| C2 | E02 | 给定四维 Student-t 混合电压模型，连续低电压概率可写成第一时段圆盘内积分，积分项包含条件 Student-t 的第二时段电压平方 CDF。 | technical-object | algorithm-solution | one-to-hundred | zero-to-one-explore | conditional | theory-supported | 表达式适用于给定电压概率模型；时序参数和尾部拟合需按工况验证。 |
-| C3 | E03 | 在统一运行条件和概率误差要求下，比较联合混合模型与序贯交流潮流蒙特卡洛的潮流次数和总耗时。 | technical-object | algorithm-solution | one-to-hundred | zero-to-one-explore | future-work | unverified | 训练数据、概率区间和目标误差待确定。 |
+| C1 | E01 | 固定平衡母线的两节点交流方程逐时求得高电压解，给定四维电压 Student-t 混合模型时，基于实二次仿射二维特征函数反演所得的两时段连续低电压概率与圆盘条件积分结果一致。 | technical-object | algorithm-solution | one-to-hundred | zero-to-one-first-run | supporting | unverified | 两节点教学系统与合成轨迹，圆盘条件积分已登记，二维特征函数反演等价推导与 MATLAB 数值核对待完成。 |
+| C2 | E02 | 在含单平衡、PV 与 PQ 母线的输电网中，计及 PV 转 PQ 无功限幅状态划分的代表运行点二阶局部电压映射可由配对源荷序列恢复多时段节点电压直角坐标，并在固定短时间窗正定主成分子空间内构建增广电压 Student-t 混合模型。 | technical-object | model-formulation | one-to-hundred | zero-to-one-explore | headline | unverified | 需在按时间块隔离的独立输电轨迹上分别核对局部映射误差、限幅样本比例及相对同样本高斯混合模型的工程阈值尾部差异。 |
+| C3 | E03 | 基于条件高斯尺度混合与一维、二维实二次仿射特征函数反演，可无抽样计算同一设备同向相邻时段连续越限概率及计入全部时段对联合概率的窗口累计越限时长均值与方差。 | technical-object | algorithm-solution | one-to-hundred | zero-to-one-explore | headline | unverified | 需分别报告给定电压分布下的数值反演积分误差与相对配对完整交流潮流参照的总概率误差。 |
+| C4 | E04 | 在统一日前计划基准与单平衡稳态规则下，双时段增广电压二次仿射反演可同步计算输电断面有功爬坡越限、平衡机组未计划爬坡不足、固定基准单节点爬坡筛查指标以及节点大幅爬坡与支路过载或平衡越限的同期发生概率。 | technical-object | model-formulation | one-to-hundred | zero-to-one-explore | headline | unverified | 单节点端点比较限定为固定计划基准筛查指标；二维同期越限须单独核查节点有功二次仿射差分重建误差并与同一单平衡规则下的完整交流潮流轨迹核对。 |
