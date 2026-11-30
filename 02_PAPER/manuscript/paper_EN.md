@@ -12,7 +12,7 @@
 
 ### Quadratic-Affine AC Power Flow Representation and Local Voltage Mapping
 
-### Short-Window Student-t Mixture Modeling of Bus Voltages
+### Multi-Period Subspace Student-t Mixture Modeling of Bus Voltages
 
 ### Consecutive Limit Violations and Window Cumulative Violation Duration
 
