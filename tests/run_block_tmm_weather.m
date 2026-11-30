@@ -1,7 +1,7 @@
-function run_block_tmm_weather(profile)
+function tools = run_block_tmm_weather(profile)
 % 本算例比较两节点完整天气过程的四种电压分布，登记于研究记录 N04。
 arguments
-    profile (1,1) string {mustBeMember(profile,["full","smoke"])} = "full"
+    profile (1,1) string {mustBeMember(profile,["full","smoke","tools"])} = "full"
 end
 
 config.hours = 12;
@@ -38,6 +38,16 @@ config.probabilityTolerance = 3e-4;
 config.cfTolerance = 2e-7;
 config.modes = ["stage_specific","shared_shock"];
 config.outputDir = fullfile(fileparts(mfilename('fullpath')),'block_tmm_weather');
+tools = [];
+if profile == "tools"
+    tools = struct('config',config,'acWeather',@ac_weather,'empirical',@empirical_metrics, ...
+        'fit',@fit_stage_mixture,'evaluate',@model_metrics,'compare',@numerical_difference, ...
+        'summary',@summarize,'detail',@detailed_metrics,'rules',@integration_rules, ...
+        'prepareScales',@prepare_scales,'select',@select_periods,'voltageProbability',@voltage_probability, ...
+        'quadraticRamp',@quadratic_ramp,'laguerre',@scale_rule,'legendre',@legendre_rule, ...
+        'positiveCovariance',@positive_covariance);
+    return
+end
 if profile == "smoke"
     config.trainCount = 380;
     config.referenceCount = 8000;
@@ -234,11 +244,19 @@ end
 [models{1},fitInfo(1).window] = fit_stage_mixture(states,periods,groups,method=="GMM",config);
 end
 
-function columns = voltage_columns(periods)
-columns = reshape([2*periods-1;2*periods],1,[]);
+function columns = voltage_columns(periods,width,localColumns)
+if nargin<2
+    width = 2;
+end
+if nargin<3
+    localColumns = 1:width;
+end
+columns = reshape((periods(:)'-1)*width+localColumns(:),1,[]);
 end
 
 function [model,diagnostic] = fit_stage_mixture(states,periods,groups,gaussian,config)
+width = size(states,2)/numel(periods);
+assert(width==fix(width) && width>0,'Each time period must have the same number of voltage coordinates.');
 offset = mean(states,1);
 normalizer = std(states,0,1);
 assert(all(normalizer>0), 'Training voltage coordinates must have positive variance.');
@@ -246,7 +264,7 @@ samples = (states-offset)./normalizer;
 [~,dimension] = size(samples);
 componentCount = config.components;
 groupCount = max(groups);
-blocks = arrayfun(@(group)voltage_columns(find(groups==group)), ...
+blocks = arrayfun(@(group)voltage_columns(find(groups==group),width), ...
     1:groupCount,UniformOutput=false);
 initialCovariance = positive_covariance(cov(samples,1),config.eigenFloor);
 initialMean = mean(samples,2);
@@ -345,7 +363,7 @@ for component = 1:componentCount
     assert(failed==0,'Estimated voltage covariance must be strictly positive definite.');
 end
 model = struct('periods',periods,'groups',groups,'weights',weights, ...
-    'means',means.*normalizer+offset,'scatter',scatter,'nu',nu);
+    'means',means.*normalizer+offset,'scatter',scatter,'nu',nu,'width',width);
 diagnostic = struct('periods',periods,'nu',nu,'gaussian',gaussian,'weights',weights, ...
     'standardizedMinEigenvalue',minEigen,'iterations',iteration, ...
     'converged',converged,'initialLogLikelihood',history(1), ...
@@ -447,7 +465,9 @@ departure = max([0; lower(:)-joint(:); joint(:)-upper(:)]);
 assert(departure < config.probabilityTolerance, 'A joint probability violates the Frechet bounds.');
 assert(all(p>=0 & p<=1) && all(rampP>=0 & rampP<=1),'An event probability lies outside [0,1].');
 variance = config.stepHours^2*sum(joint-p'*p,"all");
-assert(variance>=0,'The accumulated violation duration variance is negative.');
+assert(isfinite(variance) && variance>=0, ...
+    'Invalid duration variance %g. Joint range [%g, %g], invalid entries %d.', ...
+    variance,min(joint,[],'all'),max(joint,[],'all'),nnz(~isfinite(joint)));
 result = struct('p',p,'joint',joint,'durationMean',config.stepHours*sum(p), ...
     'durationVariance',variance,'rampP',rampP,'rampQ',rampQ,'frechetDeparture',departure);
 end
@@ -493,14 +513,30 @@ end
 
 function model = prepare_scales(model,order)
 for block = 1:numel(model.nu)
-    [model.scaleRoots{block},model.scaleWeights{block}] = scale_rule(model.nu(block),order);
+    if isfield(model,'scaleGenerator')
+        [model.scaleRoots{block},model.scaleWeights{block}] = model.scaleGenerator(block,block,order);
+    else
+        [model.scaleRoots{block},model.scaleWeights{block}] = scale_rule(model.nu(block),order);
+    end
+end
+if isfield(model,'scaleGenerator')
+    for first = 1:numel(model.nu)
+        for second = first+1:numel(model.nu)
+            [r,w] = model.scaleGenerator(first,second,order);
+            model.pairScales{first,second} = {r,w};
+            model.pairScales{second,first} = {r(:,[2,1]),w};
+        end
+    end
 end
 end
 
-function query = select_periods(model,periods)
+function query = select_periods(model,periods,localColumns)
+if nargin<3
+    localColumns = 1:model.width;
+end
 [found,position] = ismember(periods,model.periods);
 assert(all(found),'The requested periods are outside the fitted model.');
-indices = voltage_columns(position);
+indices = voltage_columns(position,model.width,localColumns);
 query.weights = model.weights;
 query.means = model.means(:,indices);
 query.scatter = model.scatter(indices,indices,:);
@@ -513,6 +549,12 @@ elseif model.groups(position(1))==model.groups(position(2))
     query.roots = [s,s];
 else
     secondGroup = model.groups(position(2));
+    if isfield(model,'pairScales')
+        pair = model.pairScales{firstGroup,secondGroup};
+        query.roots = pair{1};
+        query.scaleWeights = pair{2};
+        return
+    end
     s2 = model.scaleRoots{secondGroup};
     w2 = model.scaleWeights{secondGroup};
     [left,right] = ndgrid(s,s2);
@@ -536,6 +578,17 @@ combined.scaleWeights = reshape(left.scaleWeights*right.scaleWeights',[],1);
 end
 
 function probability = voltage_probability(query,config,rules)
+if size(query.roots,1)>1100
+    probability = 0;
+    for first = 1:800:size(query.roots,1)
+        ix = first:min(first+799,size(query.roots,1));
+        subset = query;
+        subset.roots = query.roots(ix,:);
+        subset.scaleWeights = query.scaleWeights(ix);
+        probability = probability+voltage_probability(subset,config,rules);
+    end
+    return
+end
 % 条件高斯圆盘积分沿虚部积分，并在实部区间计算高斯概率。
 periods = size(query.roots,2);
 realCoordinates = 1:2:2*periods;
@@ -640,15 +693,20 @@ y = 1/config.impedance;
 gain = config.baseMVA/config.rampFrequencyScale;
 qA = diag([real(y),real(y),-real(y),-real(y)])*gain;
 qB = [-real(y);-imag(y);real(y);imag(y)]*gain/2;
+[probability,quantileMW] = quadratic_ramp(query,config,rules,qA,qB,0);
+end
+
+function [probability,quantileMW] = quadratic_ramp(query,config,rules,qA,qB,qC)
+% 输入二次仿射系数采用频率归一化后的功率变化量。
 frequency = rules.frequencies';
 phi = zeros(size(frequency));
 retained = query.scaleWeights>1e-15;
-roots = repelem(query.roots(retained,:),1,2);
+roots = repelem(query.roots(retained,:),1,size(query.means,2)/2);
 for component = 1:numel(query.weights)
     m = query.means(component,:)';
     scatterRoot = chol(query.scatter(:,:,component),'lower');
     weights = query.weights(component)*query.scaleWeights(retained);
-    center = m'*qA*m+2*qB'*m;
+    center = m'*qA*m+2*qB'*m+qC;
     componentPhi = zeros(size(frequency));
     for row = 1:size(roots,1)
         L = roots(row,:)'.*scatterRoot;

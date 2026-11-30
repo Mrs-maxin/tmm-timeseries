@@ -3,7 +3,7 @@
 | 证据编号 | 结论 | 当前依据 | 状态 |
 | --- | --- | --- | --- |
 | E01 | C1 | [两节点圆盘条件积分与反演等价证明](derivation.md#首时段条件分布及两种反演的等价证明)、[合成源荷输入](../data/case2bus/source_load.csv)及[算例入口](../TMMTimeseries_case2bus.m)。算例入口生成 `result/case2bus/run_manifest.json`、`period_voltages.csv` 和 `paired_voltages.csv`。 | 给定同一四维电压分布的反演等价性已由理论推导支持。MATLAB 数值核对待完成。 |
-| E02 | C2 | [二阶局部电压映射与短时间窗混合建模推导](derivation.md)。 | 已形成理论初稿。限幅状态与独立输电轨迹的尾部精度尚未验证。 |
+| E02 | C2 | [二阶局部电压映射推导](derivation.md)及 [N05 全过程混合建模验证](../tests/block_tmm_weather/n05_coupled_block_tmm_report.md)。 | IEEE 14 节点合成过程核对了 4,200 个系统时段的电压映射和限幅状态。真实天气过程的联合尾部精度尚待验证。 |
 | E03 | C3 | [实二次仿射反演与窗口累计越限时长推导](derivation.md)。 | 已推导给定分布的矩恒等式。反演数值误差及配对完整潮流对比尚未验证。 |
 | E04 | C4 | [断面爬坡、平衡机组缺额、单节点筛查及同期越限推导](derivation.md)。 | 已建立事件及参照公式。可行端点、爬坡重构与联合概率尚待输电网算例检验。 |
 

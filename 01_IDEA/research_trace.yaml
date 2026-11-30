@@ -66,3 +66,57 @@ tree:
       joint_cf_disk_max_absolute_difference: 4.05e-12
     outcome: "独立阶段尺度降低阶段内连续低电压及整体爬坡尾部误差，跨阶段误差和全精度耗时仍需比较。共同冲击工况下，全程单尺度的爬坡分位误差较小。"
     follow_up: "用相同事件和积分容差核对共同尺度耦合模型及输电网算例。"
+  - id: N05
+    type: experiment
+    title: "核对跨阶段尺度关联及 IEEE 14 节点天气过程风险"
+    provenance: user
+    status: completed
+    date: "2026-11-30"
+    follows: N04
+    baseline_commit: 588ca3b
+    description: "保持 N04 阶段尺度边缘，分别核对高斯 Copula 和共同伽马分量，并在 IEEE 14 节点检验入选模型。"
+    entries:
+      - tests/run_n05_two_bus_weather.m
+      - tests/run_n05_ieee14_weather.m
+    report: tests/block_tmm_weather/n05_coupled_block_tmm_report.md
+    run_manifests:
+      - tests/block_tmm_weather/n05_two_bus_run.json
+      - tests/block_tmm_weather/n05_ieee14_run.json
+    settings:
+      periods: 12
+      step_hours: 1
+      train_seed: 81931
+      reference_seed: 51973
+      two_bus_train_trajectories: 3600
+      two_bus_reference_trajectories: 350000
+      ieee14_train_trajectories: 1100
+      ieee14_reference_trajectories: 5000
+      ieee14_map_check_trajectories: 350
+      ieee14_matpower: "8.1"
+      selected_coupling: gaussian_copula
+    results:
+      two_bus:
+        methods_in_list_order: [standard_tmm, independent_block, gaussian_copula, common_gamma]
+        stage_specific_joint_8_to_9_signed_error_pp: [0.5654, -1.8740, -1.8377, -1.7894]
+        common_shock_boundary_ramp_q99_mae_mw: [0.4085, 1.5165, 0.9456, 1.0118]
+        fitting_selection_scores_copula_gamma: [1.6042, 1.6220]
+      ieee14:
+        converged_reference_states: 60000
+        reference_seconds_with_metrics: 90.8794
+        local_map_voltage_coordinate_rmse_pu: 1.13e-5
+        local_map_training_fallback_states: 3603
+        paired_q_limit_state_disagreements: 0
+        copula_node_joint_mae_pp: 0.4464
+        copula_branch_joint_mae_pp: 0.2103
+        copula_interface_ramp_q99_mae_mw: 0.1559
+        copula_slack_ramp_q99_mae_mw: 1.5593
+        copula_inference_seconds: 3.0446
+        copula_inference_speedup: 29.85
+        copula_end_to_end_speedup: 9.53
+    outcome: "关联尺度部分改善两节点交界误差。IEEE 14 节点的 Copula 分块改善了独立分块的支路连续越限和两类爬坡指标。"
+    decision:
+      date: "2026-11-30"
+      user_wording: "采用全过程模型"
+      formal_model: full_process_single_scale_tmm
+      description: "正式方法拟合覆盖完整天气过程的多元 Student-t 混合模型，每个分量在全过程共享一个随机尺度。"
+    follow_up: "按全过程模型组织正式方法，并用独立天气过程核对连续越限与爬坡风险。"
