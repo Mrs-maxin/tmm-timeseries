@@ -1,3 +1,12 @@
-# 对比方法
+# +TMMTimeseries_sota
 
-本目录保留模板的对比接口。后续接入序贯交流潮流蒙特卡洛以及保持逐时边缘分布的时间独立对照，比较指标及误差要求见 [研究目的](../01_IDEA/story.md)。
+Put reusable comparison-method and baseline implementations here.
+
+Organize comparison code into semantic subpackages, usually one subpackage per
+algorithm family, baseline, or reproduced external method. Subpackage and file
+names should identify the method or comparison procedure, for example
+`+dcopf_baseline/`, `+saa_monte_carlo/`, `+linearized_power_flow/`, or
+`solve_reference_baseline.m`.
+
+Keep fairness controls, shared metrics, and data loading aligned with the
+proposed-method case entries before using a comparison result as paper evidence.

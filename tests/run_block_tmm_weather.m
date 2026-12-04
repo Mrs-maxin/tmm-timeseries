@@ -577,7 +577,8 @@ combined.roots = [s1(:),s2(:)];
 combined.scaleWeights = reshape(left.scaleWeights*right.scaleWeights',[],1);
 end
 
-function probability = voltage_probability(query,config,rules)
+function [probability, byScale] = voltage_probability(query,config,rules)
+byScale = zeros(1,size(query.roots,1));
 if size(query.roots,1)>1100
     probability = 0;
     for first = 1:800:size(query.roots,1)
@@ -585,7 +586,8 @@ if size(query.roots,1)>1100
         subset = query;
         subset.roots = query.roots(ix,:);
         subset.scaleWeights = query.scaleWeights(ix);
-        probability = probability+voltage_probability(subset,config,rules);
+        [part,byScale(ix)] = voltage_probability(subset,config,rules);
+        probability = probability+part;
     end
     return
 end
@@ -643,6 +645,7 @@ for component = 1:numel(query.weights)
         probabilityAtNodes = gaussian_rectangle(first,second,rho,rules);
     end
     conditionalAtScale = integrationWeights'*reshape(probabilityAtNodes,numel(integrationWeights),[]);
+    byScale = byScale + query.weights(component)*conditionalAtScale;
     probability = probability + query.weights(component)*(conditionalAtScale*query.scaleWeights);
 end
 end

@@ -1,22 +1,35 @@
-function runSummary = TMMTimeseries_case2bus()
-%TMMTIMESERIES_CASE2BUS Calculate paired AC voltages for claim C1.
+function runSummary = TMMTimeseries_case2bus(projectRoot, paperId)
+%% TMMTimeseries_case2bus
+% Calculate paired two-bus AC voltages and low-voltage flags for claim C1.
 
-projectRoot = fileparts(mfilename("fullpath"));
-addpath(projectRoot);
+if nargin < 1 || strlength(string(projectRoot)) == 0
+    projectRoot = string(fileparts(mfilename("fullpath")));
+else
+    projectRoot = string(projectRoot);
+end
+if nargin < 2
+    paperId = "";
+end
+
+addpath(char(projectRoot));
+[paperResultDir, paperId] = TMMTimeseries_utils.workflow.resolve_paper_result_dir(projectRoot, paperId);
+
 config = struct();
+config.projectRoot = projectRoot;
+config.paperId = paperId;
 config.name = "case2bus";
 config.network = "Two buses with one PQ bus and a fixed slack voltage";
 config.description = "Two-period source and load examples with paired AC voltages";
 config.claim = "C1";
 config.evidenceId = "E01";
+config.figurePlanId = "FP-C1";
 config.entryFunction = "TMMTimeseries_case2bus";
-config.lifecycleStage = "zero-to-one-first-run";
+config.command = string(sprintf('%s(pwd, "%s")', config.entryFunction, paperId));
 config.workflowStatus = "diagnostic";
-config.projectRoot = projectRoot;
 config.dataDir = fullfile(projectRoot, "data", config.name);
 config.inputFile = fullfile(config.dataDir, "source_load.csv");
 config.cacheDir = fullfile(projectRoot, "cache", config.name);
-config.resultDir = fullfile(projectRoot, "result", config.name);
+config.resultDir = fullfile(paperResultDir, config.name);
 config.figureDir = fullfile(config.resultDir, "figures");
 config.seed = 0;
 config.solver = "Closed-form high-voltage two-bus AC solution";
@@ -27,7 +40,9 @@ config.voltageMinPu = 0.95;
 config.powerResidualTolerancePu = 1e-10;
 
 tracker = TMMTimeseries_utils.workflow.create_step_tracker(3, config.name);
+trackerCleanup = onCleanup(@() tracker.close("aborted"));
 runContext = struct();
+runContext.invokedAt = string(datetime("now", "Format", "yyyy-MM-dd HH:mm:ss"));
 stage = struct("index", 3, "name", "prepare and read paired inputs");
 try
     tracker.update(1, stage.name);
@@ -64,10 +79,16 @@ try
         runContext.caseData, runContext.proposedResults, runContext.baselineResults, ...
         runContext.metrics, runContext.outputFiles, runContext.figureOutputs);
     tracker.complete();
+    clear trackerCleanup
 catch runError
     tracker.fail(runError);
-    TMMTimeseries_utils.workflow.finalize_failed_case_run(config, ...
-        stage, runError, runContext);
+    try
+        TMMTimeseries_utils.workflow.finalize_failed_case_run(config, ...
+            stage, runError, runContext);
+    catch manifestError
+        runError = addCause(runError, manifestError);
+    end
+    clear trackerCleanup
     rethrow(runError);
 end
 end

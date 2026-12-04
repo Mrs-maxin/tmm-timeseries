@@ -1,0 +1,34 @@
+profileVersion: "2.0"
+lastConfirmedAt: "2026-11-30"
+
+targetVenue: "IEEE Transactions on Power Systems"
+workingLanguage: "zh-CN"
+
+readership: specialist
+knowledgePresumption: "读者熟悉稳态交流潮流直角坐标方程、PV 与 PQ 母线类型转换、概率潮流蒙特卡洛评估、高斯与多元 Student-t 混合模型及条件风险价值；对条件高斯尺度混合、实二次仿射特征函数反演、评估窗口累计越限时长方差及单平衡稳态规则下的未计划爬坡定义给出一至两句明确界定。"
+
+researchPurpose: "在给定日前计划基准与单平衡母线稳态交流潮流规则下，由保留跨时段统计依赖的源荷配对轨迹构建覆盖完整天气过程的输电网节点电压子空间多元 Student-t 混合模型，给定混合分量后每条过程轨迹的全部时段共用一个随机尺度；基于实二次仿射特征函数反演解析计算多时段潮流量分布、相邻时段同向连续越限概率、评估窗口累计越限时长以及输电断面爬坡越限与节点爬坡不足及同期越限风险。"
+researchPurposeStatus: confirmed
+minimumResearchObject: "含单一平衡母线、PV 发电机母线与 PQ 源荷母线的环网输电系统及覆盖完整天气过程的多时段配对源荷功率序列"
+paperSpine: "在单平衡稳态交流潮流规则下构建覆盖完整天气过程的输电网节点电压子空间多元 Student-t 混合模型，基于单位区间自适应尺度求积嵌套单次实对称特征分解特征函数反演，无抽样评估相邻时段连续越限、评估窗口累计越限时长、输电断面与平衡机组爬坡越限以及日前单节点爬坡筛查与多节点同期越限风险。"
+evidenceBoundary: "不引入一次或二次调频控制及事后最优潮流再调度；PV 母线在与调压设定值严格分离的法定工程运行限值处评估越限；单节点可行爬坡区间限定为固定其余节点于日前计划的事前投影筛查指标；Stage 0 与两节点 Stage 1 数值核验已完成，输电网完整算例的联合尾部精度与总计算时间对比尚待验证。"
+
+canonicalTerms:
+  projectSpecific:
+    consecutiveViolationProbability: "连续越限概率（probability of consecutive violations）"
+    cumulativeViolationDuration: "窗口累计越限时长（cumulative violation duration within a window）"
+    nodalUnscheduledRamp: "节点未计划爬坡需求（nodal unscheduled ramping requirement）"
+    singleBusScreeningInterval: "单节点可行爬坡筛查区间（single-bus feasible ramping screening interval）"
+    expectedFlexibilityShortfall: "期望灵活性缺额（expected flexibility shortfall, EFS）"
+keyQuantities:
+  - 节点电压幅值平方与支路指定端电流幅值平方
+  - 相邻时段同向连续越限概率与评估窗口累计越限时长均值方差
+  - 输电断面有功爬坡量与平衡机组未计划有功爬坡增量
+  - 日前单节点可行爬坡筛查端点、爬坡不足概率与期望灵活性缺额
+  - 节点大幅爬坡与关联支路过载、局部低电压或平衡机组爬坡速率越限的同现概率
+
+framingsToDrop:
+  - 一次调频与自动发电控制动态频率过程
+  - 事后多时段交流最优潮流再调度可行性概率
+  - 架空导线热平衡微分方程动态温升评估
+  - 独立短时间窗截断或启发式跨阶段分块主模型

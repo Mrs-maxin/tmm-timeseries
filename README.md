@@ -1,36 +1,25 @@
-# 计及时序相关性的交流概率潮流
+# 基于时序交流概率潮流的输电网连续越限与节点爬坡风险评估
 
-TMMTimeseries 是基于 [project-template-lite](https://github.com/wuhanichina/project-template-lite) 的 MATLAB 研究项目。模板版本为 2026.11.04，上游提交为 `3c49c43cd6215d35b57abdd3ade985eb8c6c7c8f`。
+`TMMTimeseries` 是基于 [project-template-lite](https://github.com/wuhanichina/project-template-lite) 组织的 MATLAB 科研论文项目。当前同步到的上游模板版本为 **2026.11.29**，上游提交哈希为 `64f499b69fe3244381fda5aa12ee6c7007e7fa16`。
 
-## 研究问题
+## 研究目的与论文组织
 
-本项目从保留时序依赖的风光荷轨迹估计节点连续低电压概率，并与序贯交流潮流蒙特卡洛比较同精度下的计算成本。首个算例采用两节点系统，统计同一条轨迹上两个相邻的 15 分钟时段均低于电压下限的事件。
+本项目面向含单一平衡母线、PV 发电机母线与 PQ 源荷母线的环网输电系统，在给定日前计划基准与单平衡稳态交流潮流规则下，由保留跨时段统计依赖的风电、光伏与负荷配对轨迹构建覆盖完整天气过程的节点电压子空间多元 Student-t 混合模型，无抽样解析计算相邻时段同向连续越限概率、评估窗口累计越限时长以及输电断面爬坡越限与节点爬坡不足及同期越限风险。
 
-1. 运行两节点教学算例，核对净注入、交流潮流残差、轨迹配对和低电压事件标记。现有 MATLAB 代码已包含这些步骤，实际运行待验证。
-2. 实现联合 Student-t 混合模型的拟合与连续低电压概率计算，分别检验概率积分误差及电压联合分布拟合误差。
-3. 对照联合高斯混合模型、逐时独立近似和序贯交流潮流蒙特卡洛，核查联合概率误差、交流潮流求解次数及总耗时。
+当前项目登记的论文目录为 `01_consecutive_violation_ramping`，稿件材料位于 `02_PAPER/01_consecutive_violation_ramping/`，正式结果位于 `result/01_consecutive_violation_ramping/`，写作语料位于 `03_REFERENCE/corpus/01_consecutive_violation_ramping/写作语料.md`。
 
-[研究任务与验收条件](https://github.com/Mrs-maxin/tmm-timeseries/blob/main/01_IDEA/story.md) · [交流方程与概率推导](https://github.com/Mrs-maxin/tmm-timeseries/blob/main/01_IDEA/derivation.md) · [结论及证据状态](https://github.com/Mrs-maxin/tmm-timeseries/blob/main/01_IDEA/evidence_map.md) · [文献目录](https://github.com/Mrs-maxin/tmm-timeseries/tree/main/03_REFERENCE)
+- 研究目的与路线说明见 [story.md](01_IDEA/story.md) 与 [TMMTimeseries_note.md](TMMTimeseries_note.md)。
+- 待验证结论与证据索引见 [claims.md](01_IDEA/claims.md) 与 [evidence_map.md](01_IDEA/evidence_map.md)。
+- 四节数学推导与符号定义见 [derivation.md](01_IDEA/derivation.md) 与 [symbols.md](01_IDEA/symbols.md)。
+- 中文草稿见 [paper_CN_draft.md](02_PAPER/01_consecutive_violation_ramping/manuscript/paper_CN_draft.md)，文献目录与术语表见 [03_REFERENCE/](03_REFERENCE/README.md)。
 
-## 项目材料与本地使用
+## 运行入口
 
-[GitHub 主分支](https://github.com/Mrs-maxin/tmm-timeseries/tree/main)保存 MATLAB 源码、合成算例输入、研究记录、稿件源文件和文献目录。本地默认检出 `README.md`、`AGENTS.md`、`01_IDEA/story.md` 和 `.gitignore`。在项目根目录运行下列命令可以取回全部已跟踪文件。
+在 MATLAB R2025a 或更新版本中打开项目根目录后，可按论文目录名运行已登记算例。
 
-```sh
-git pull --ff-only
-git sparse-checkout disable
+```matlab
+TMMTimeseries("01_consecutive_violation_ramping")
+TMMTimeseries_case2bus(pwd, "01_consecutive_violation_ramping")
 ```
 
-结束本地计算或编辑后，提交并推送相关变更，再恢复精简检出。
-
-```sh
-git sparse-checkout set --no-cone '/README.md' '/AGENTS.md' '/01_IDEA/story.md' '/.gitignore'
-```
-
-在文献目录查看论文来源与版本。运行生成的缓存及临时结果保存在本地，正式计算结果在证据索引中登记。
-
-## 两时段教学算例
-
-在 MATLAB R2025a 或更新版本中打开本项目目录，按需调用 `TMMTimeseries_case2bus`。项目入口 `TMMTimeseries` 调用同一算例并更新项目汇总。算例读取两条合成风光荷轨迹，求逐时交流电压，输出配对的实部和虚部以及低电压事件标记。结果写入 `result/case2bus/`，含输入指纹与运行清单。
-
-[算例输入与字段](https://github.com/Mrs-maxin/tmm-timeseries/tree/main/data) · [研究记录](https://github.com/Mrs-maxin/tmm-timeseries/blob/main/01_IDEA/research_trace.yaml)
+不传参数调用 `TMMTimeseries` 默认运行 `01_consecutive_violation_ramping` 的算例清单 `02_PAPER/01_consecutive_violation_ramping/config/case_list.json`，并将汇总写入 `result/01_consecutive_violation_ramping/project_summary.txt`。求积基准与两节点全过程验证脚本保存在 `tests/`。

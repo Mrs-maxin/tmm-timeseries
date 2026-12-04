@@ -18,7 +18,7 @@ tree:
         verifies: [C1]
         evidence: [E01]
         entry: TMMTimeseries_case2bus.m
-        run_manifest: result/case2bus/run_manifest.json
+        run_manifest: result/01_consecutive_violation_ramping/case2bus/run_manifest.json
       - id: N03
         type: open_question
         title: "确定具有明确评价阈值的独立概率验证场景"
@@ -120,3 +120,60 @@ tree:
       formal_model: full_process_single_scale_tmm
       description: "正式方法拟合覆盖完整天气过程的多元 Student-t 混合模型，每个分量在全过程共享一个随机尺度。"
     follow_up: "按全过程模型组织正式方法，并用独立天气过程核对连续越限与爬坡风险。"
+  - id: N06
+    type: experiment
+    title: "核对实二次仿射反演与两节点全过程交流潮流"
+    provenance: user
+    status: completed
+    date: "2026-11-30"
+    follows: N05
+    baseline_commit: f838de9
+    verifies: [C1, C3]
+    evidence: [E01, E03]
+    entries:
+      - tests/run_stage0_numerics.m
+      - tests/run_stage1_case2bus.m
+    report: tests/stage01/stage01_numerical_report.md
+    run_manifests:
+      - tests/stage01/stage0_run.json
+      - tests/stage01/stage1_run.json
+      - result/01_consecutive_violation_ramping/case2bus/run_manifest.json
+    settings:
+      reported_probability_min: 1.0e-6
+      periods: 12
+      step_hours: 1
+      mixture_components: 2
+      train_trajectories_per_weather_mode: 6000
+      reference_trajectories_per_weather_mode: 200000
+      train_seed: 81931
+      reference_seed: 51973
+      voltage_limit_pu: 0.95
+      upward_ramp_limit_mw: 0.15
+      ramp_tail_quantile: 0.99
+    results:
+      stage0:
+        t5_square_reportable_max_relative_error: 3.52e-15
+        t5_square_extreme_max_relative_error: 5.20e-10
+        davies_max_absolute_error: 1.33e-13
+        axis_integrand_max_absolute_error: 2.05e-16
+        mixture_joint_low_voltage_probability: 0.314294849869423
+        mixture_joint_absolute_error_against_circle: 1.89e-15
+        circle_independent_outer_quadrature_max_difference: 5.30e-11
+      stage1:
+        maximum_entry_recomputed_ac_residual_pu: 3.61e-15
+        maximum_weather_reference_ac_residual_pu: 1.08e-15
+        methods_in_list_order: [GMM, TMM]
+        stage_specific:
+          tmm_component_dof: [15.7317, 16.2610]
+          boundary_joint_mae_pp: [0.3631, 0.2436]
+          duration_mean_signed_error_h: [0.08454, 0.01521]
+          duration_variance_signed_error_h2: [-0.07544, -0.16990]
+          ramp_q99_mae_mw: [0.003525, 0.003353]
+        shared_shock:
+          tmm_component_dof: [12.4394, 6.6536]
+          boundary_joint_mae_pp: [0.8956, 0.2825]
+          duration_mean_signed_error_h: [0.09382, 0.02508]
+          duration_variance_signed_error_h2: [-0.02883, -0.08501]
+          ramp_q99_mae_mw: [0.001522, 0.002158]
+    outcome: "固定四维分布下的圆盘条件积分与二维反演通过 MATLAB 数值核对。两个合成工况中，TMM 的相邻连续低电压及累计时长均值误差较小，GMM 的累计时长方差误差较小。"
+    status_recommendation: "将 C1 与 E01 登记为理论支持及两节点 MATLAB 数值核对完成，保留固定四维分布和给定电压限值的适用条件。"
